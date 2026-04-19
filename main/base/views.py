@@ -29,14 +29,14 @@ def registerUser(request):
 
             if password1 != password2:
                 messages.error(request, "Password does not match")
-
-            new_user = User.objects.create_user(
-                first_name=first_name,
-                last_name=last_name,
-                email=email,
-                username=username,
-                password=password1,  # Automatically hashed
-            )
+            else:
+                new_user = User.objects.create_user(
+                    first_name=first_name,
+                    last_name=last_name,
+                    email=email,
+                    username=username,
+                    password=password1,  # Automatically hashed
+                )
 
             if new_user:
                 login(request, new_user)
